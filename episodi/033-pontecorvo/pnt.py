@@ -108,6 +108,18 @@ def spic33(name, size):
         d.rectangle([P(.10, .20), P(.90, .88)], fill=(60, 60, 70, 255))
         d.rectangle([P(.16, .26), P(.84, .88)], fill=(30, 30, 36, 255))
         d.text(P(.50, .58), "?", font=font(SERIF, int(S * .44)), fill=GD2, anchor="mm")
+    elif name == "medal0":
+        d.polygon([P(.34, .06), P(.46, .06), P(.56, .40), P(.44, .40)], fill=(60, 90, 170, 255))
+        d.polygon([P(.54, .06), P(.66, .06), P(.56, .40), P(.44, .40)], fill=RD2)
+        d.ellipse([P(.24, .36), P(.76, .88)], fill=GD2, outline=(170, 126, 30, 255), width=lw)
+        d.ellipse([P(.34, .46), P(.66, .78)], outline=(250, 220, 120, 255), width=lw)
+        d.polygon([P(.50, .52), P(.54, .60), P(.62, .61), P(.56, .67), P(.58, .75), P(.50, .70), P(.42, .75), P(.44, .67), P(.38, .61), P(.46, .60)], fill=(250, 230, 150, 255))
+    elif name == "radiation":
+        d.ellipse([P(.08, .08), P(.92, .92)], fill=GD2, outline=INKC, width=lw)
+        for a0 in (90, 210, 330):
+            d.pieslice([P(.18, .18), P(.82, .82)], a0 - 30, a0 + 30, fill=INKC)
+        d.ellipse([P(.40, .40), P(.60, .60)], fill=GD2)
+        d.ellipse([P(.44, .44), P(.56, .56)], fill=INKC)
     else:
         return None
     im = im.resize((size, size), Image.LANCZOS); _c33[k] = im; return im
