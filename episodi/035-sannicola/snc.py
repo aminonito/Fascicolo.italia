@@ -72,6 +72,35 @@ def spic35(name, size):
         d.polygon([P(.20, .12), P(.86, .12), P(.86, .56), P(.74, .64), P(.62, .56), P(.50, .64), P(.38, .56), P(.20, .56)], fill=RD)
         d.rectangle([P(.24, .16), P(.82, .52)], outline=GD, width=lw)
         d.text(P(.53, .34), "VENEZIA", font=font(SERIF, int(S * .09)), fill=GD, anchor="mm")
+    elif name == "carbon":
+        d.ellipse([P(.12, .12), P(.88, .88)], outline=GD, width=lw * 2)
+        d.text(P(.50, .50), "C14", font=font(SERIF, int(S * .26)), fill=WH, anchor="mm")
+    elif name == "dna":
+        for j in range(40):
+            y = .10 + j * .02; x1 = .50 + .22 * math.sin(j * .35); x2 = .50 - .22 * math.sin(j * .35)
+            d.ellipse([P(x1 - .025, y - .012), P(x1 + .025, y + .012)], fill=(90, 150, 220, 255))
+            d.ellipse([P(x2 - .025, y - .012), P(x2 + .025, y + .012)], fill=RD)
+            if j % 4 == 0: d.line([P(x1, y), P(x2, y)], fill=(200, 200, 200, 255), width=lw // 2)
+    elif name == "lab":
+        d.polygon([P(.40, .12), P(.60, .12), P(.60, .40), P(.80, .84), P(.20, .84), P(.40, .40)], fill=(200, 220, 236, 170), outline=(160, 180, 200, 255), width=lw)
+        d.polygon([P(.30, .62), P(.70, .62), P(.80, .84), P(.20, .84)], fill=(120, 200, 150, 230))
+        d.rectangle([P(.36, .08), P(.64, .14)], fill=(160, 180, 200, 255))
+    elif name == "puzzle":
+        d.rectangle([P(.10, .30), P(.48, .70)], fill=GD); d.ellipse([P(.40, .42), P(.58, .58)], fill=GD)
+        d.rectangle([P(.54, .30), P(.90, .70)], fill=(200, 200, 196, 255)); d.ellipse([P(.46, .42), P(.62, .58)], fill=(0, 0, 0, 0))
+        d.ellipse([P(.22, .20), P(.36, .34)], fill=GD); d.ellipse([P(.66, .64), P(.80, .78)], fill=(200, 200, 196, 255))
+    elif name == "sack":
+        d.polygon([P(.30, .26), P(.70, .26), P(.84, .64), P(.76, .88), P(.24, .88), P(.16, .64)], fill=(196, 170, 120, 255), outline=(140, 116, 76, 255), width=lw)
+        d.line([P(.32, .30), P(.68, .30)], fill=(120, 90, 50, 255), width=lw * 2)
+        d.ellipse([P(.38, .10), P(.62, .28)], fill=(196, 170, 120, 255))
+    elif name == "sledge":
+        d.polygon([P(.22, .40), P(.80, .40), P(.80, .66), P(.22, .66)], fill=RD)
+        d.polygon([P(.16, .26), P(.30, .26), P(.30, .66), P(.16, .66)], fill=RD)
+        d.line([P(.10, .80), P(.88, .80)], fill=GD, width=lw * 2); d.arc([P(.80, .62), P(.96, .82)], 270, 90, fill=GD, width=lw * 2)
+        for x in (.30, .70): d.line([P(x, .66), P(x, .80)], fill=GD, width=lw)
+    elif name == "waves":
+        for k in range(3):
+            for j in range(4): d.arc([P(.04 + j * .23, .30 + k * .18), P(.27 + j * .23, .46 + k * .18)], 200, 340, fill=(90, 150, 210, 255), width=lw * 2)
     else:
         return None
     im = im.resize((size, size), Image.LANCZOS); _c35[k] = im
@@ -84,3 +113,12 @@ def _icon_35(name, size, color=None):
         if m is not None: return m
     return _prev_icon_35(name, size, color)
 fx.icon = _icon_35
+
+def cover_folder35(w=520):
+    h = int(w * 0.78); im = paper(w, h, (196, 160, 104), 43, 0.6); d = ImageDraw.Draw(im)
+    d.rectangle([30, 30, w - 30, h - 30], outline=(120, 90, 50, 255), width=3)
+    d.text((w / 2, h * .28), "FASCICOLO N. 035", font=font(TYPE, int(w * .07)), fill=INK + (255,), anchor="mm")
+    d.text((w / 2, h * .50), "IL FURTO DEL SANTO", font=font(SERIF, int(w * .07)), fill=INK + (255,), anchor="mm")
+    d.text((w / 2, h * .66), "MYRA · BARI · 1087", font=font(TYPE, int(w * .05)), fill=(90, 70, 50, 255), anchor="mm")
+    recon_label(d, w, h)
+    return im
