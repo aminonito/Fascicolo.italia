@@ -116,11 +116,14 @@ def spic39(name, size):
         d.polygon([P(.3, .44), P(.52, .26), P(.74, .44)], fill=(170, 80, 60, 255))
         d.rounded_rectangle([P(.47, .56), P(.57, .74)], S // 30, fill=(110, 80, 50, 255))
         d.ellipse([P(.8, .3), P(.9, .7)], fill=(50, 80, 50, 255))
-    elif name == "crate_art": # cassa da trasporto per opere d'arte
-        d.rectangle([P(.12, .3), P(.88, .8)], fill=(190, 150, 100, 255), outline=(120, 90, 60, 255), width=lw)
-        for x in (.12, .88): d.line([P(x, .3), P(.5 if x < .5 else .5, .55)], fill=(120, 90, 60, 255), width=lw)
-        d.line([P(.12, .8), P(.88, .3)], fill=(120, 90, 60, 255), width=lw)
-        d.text(P(.5, .72), "FRAGILE", font=font(OSW, int(S * .07), 700), fill=(170, 50, 40, 255), anchor="mm")
+    elif name == "crate_art": # cassa di legno a doghe per il trasporto di opere d'arte
+        d.rectangle([P(.1, .28), P(.9, .82)], fill=(180, 135, 85, 255), outline=(110, 75, 45, 255), width=lw)
+        for j in range(1, 4):
+            y = .28 + j * .135; d.line([P(.1, y), P(.9, y)], fill=(130, 90, 55, 255), width=max(2, lw // 2))
+        for x in (.1, .86): d.rectangle([P(x, .28), P(x + .04, .82)], fill=(140, 100, 60, 255))
+        d.line([P(.14, .3), P(.86, .8)], fill=(140, 100, 60, 255), width=lw * 2)
+        d.rectangle([P(.3, .47), P(.7, .63)], fill=(230, 220, 196, 255), outline=(170, 50, 40, 255), width=max(2, lw // 2))
+        d.text(P(.5, .55), "FRAGILE", font=font(OSW, int(S * .07), 700), fill=(170, 50, 40, 255), anchor="mm")
     elif name == "risk":      # lista di controllo del rischio con termometro e bolla d'umidità
         d.rectangle([P(.16, .12), P(.64, .86)], fill=CRM, outline=(150, 140, 120, 255), width=lw)
         for j in range(5):
