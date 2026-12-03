@@ -106,8 +106,8 @@ def spic43(name, size):
         d.polygon([P(.08, .8), P(.92, .8), P(.08, .3)], fill=WOOD, outline=(80, 50, 25, 255))
         d.ellipse([P(.36, .38), P(.5, .52)], fill=BRASS)
     elif name == "blindeye":     # occhio chiuso
-        d.arc([P(.14, .3), P(.86, .7)], 20, 160, fill=INK3, width=lw * 2)
-        for x in (.3, .42, .58, .7): d.line([P(x, .62), P(x - .02, .72)], fill=INK3, width=lw)
+        d.arc([P(.14, .3), P(.86, .7)], 20, 160, fill=(226,220,206,255), width=lw * 2)
+        for x in (.3, .42, .58, .7): d.line([P(x, .62), P(x - .02, .72)], fill=(226,220,206,255), width=lw)
     else:
         return None
     m = im.resize((size, size), Image.LANCZOS); _c43[k] = m
