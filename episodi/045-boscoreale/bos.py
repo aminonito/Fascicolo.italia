@@ -132,6 +132,35 @@ def spic45(name, size):
         d.rectangle([P(.26, .12), P(.3, .88)], fill=(90, 30, 26, 255))
         d.text(P(.55, .36), "LEGGE", font=font(OSW, int(S * .1), 700), fill=GOLDC, anchor="mm")
         d.text(P(.55, .56), "1902", font=font(OSW, int(S * .14), 700), fill=GOLDC, anchor="mm")
+    elif name.startswith("villaplan"):  # pianta semplificata della villa (schema non in scala)
+        v = name[-1]
+        d.rectangle([P(.08, .14), P(.92, .86)], fill=(214, 200, 176, 255), outline=(90, 70, 50, 255), width=lw * 2)
+        rooms = {"cortile": (.36, .34, .64, .64), "cucina": (.08, .14, .36, .4), "torchio": (.64, .14, .92, .44), "cantina": (.64, .44, .92, .86), "stanze": (.08, .4, .36, .86), "ingresso": (.36, .64, .64, .86)}
+        hl = {"1": "torchio", "2": "cantina"}.get(v)
+        for nm, (x0, y0, x1, y1) in rooms.items():
+            d.rectangle([P(x0, y0), P(x1, y1)], fill=((230, 120, 80, 255) if nm == hl else None), outline=(90, 70, 50, 255), width=lw)
+            if nm in ("torchio", "cantina", "cortile"): d.text(P((x0 + x1) / 2, (y0 + y1) / 2), nm.upper(), font=font(OSW, int(S * .042), 700), fill=INK5, anchor="mm")
+        if v == "2":
+            for j in range(3): _coin(d, P, .72 + j * .05, .76, .03, lw)
+        if v == "0":
+            d.line([P(.5, .04), P(.5, .96)], fill=(170, 40, 30, 255), width=lw * 2)
+            d.text(P(.29, .07), "PULZELLA", font=font(OSW, int(S * .05), 700), fill=(170, 40, 30, 255), anchor="mm")
+            d.text(P(.71, .07), "DE PRISCO", font=font(OSW, int(S * .05), 700), fill=(170, 40, 30, 255), anchor="mm")
+    elif name in ("necklace45", "bracelet45", "earring45"):   # gioielli d'oro (schema generico)
+        if name == "necklace45":
+            d.arc([P(.14, .0), P(.86, .7)], 20, 160, fill=GOLDC, width=lw * 2)
+            for j in range(9):
+                a = math.radians(25 + j * 16.25); x = .5 + .36 * math.cos(a); y = .35 + .35 * math.sin(a)
+                d.ellipse([P(x - .035, y - .035), P(x + .035, y + .035)], fill=GOLDC, outline=GOLDD)
+            d.ellipse([P(.44, .66), P(.56, .8)], fill=(40, 120, 90, 255), outline=GOLDD, width=lw)
+        elif name == "bracelet45":
+            d.ellipse([P(.18, .3), P(.82, .74)], outline=GOLDC, width=lw * 4)
+            d.ellipse([P(.22, .34), P(.78, .7)], outline=GOLDD, width=lw)
+        else:
+            for x in (.32, .68):
+                d.arc([P(x - .08, .1), P(x + .08, .3)], 180, 360, fill=GOLDC, width=lw)
+                d.line([P(x, .3), P(x, .5)], fill=GOLDC, width=lw)
+                d.ellipse([P(x - .07, .5), P(x + .07, .7)], fill=GOLDC, outline=GOLDD)
     elif name == "vitrine45":            # vetrina di museo con argenti (schema)
         d.rectangle([P(.12, .7), P(.88, .92)], fill=(110, 84, 60, 255))
         d.rectangle([P(.14, .14), P(.86, .7)], fill=(60, 80, 100, 120), outline=(150, 190, 220, 255), width=lw)
