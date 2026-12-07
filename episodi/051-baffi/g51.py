@@ -63,6 +63,17 @@ def spic51(name, size):
         d.text(P(.5, .315), "VIGILANZA", font=font(OSW, int(S * .075), 700), fill=(250, 245, 230, 255), anchor="mm")
         d.ellipse([P(.22, .45), P(.4, .66)], fill=(170, 160, 140, 255))
         for r in range(3): d.line([P(.46, .48 + r * .07), P(.78, .48 + r * .07)], fill=(120, 110, 96, 255), width=lw)
+    elif name in ("person51", "person51b"):      # sagoma generica di una persona (non un ritratto)
+        body = (90, 90, 96, 255) if name == "person51" else (50, 56, 72, 255)
+        d.ellipse([P(.38, .1), P(.62, .36)], fill=(200, 176, 150, 255))
+        d.rounded_rectangle([P(.24, .4), P(.76, .92)], radius=S // 10, fill=body)
+        if name == "person51b":
+            d.polygon([P(.44, .4), P(.5, .62), P(.56, .4)], fill=(236, 230, 220, 255))
+            d.polygon([P(.48, .42), P(.52, .42), P(.53, .6), P(.5, .66), P(.47, .6)], fill=(150, 40, 36, 255))
+    elif name == "chalk51":                   # lavagna d'università con formule generiche
+        d.rectangle([P(.08, .12), P(.92, .72)], fill=(40, 80, 60, 255), outline=(120, 84, 50, 255), width=lw * 2)
+        for r, w_ in enumerate((.6, .45, .55)): d.line([P(.18, .26 + r * .14), P(.18 + w_, .26 + r * .14)], fill=(230, 230, 220, 255), width=lw)
+        d.line([P(.3, .72), P(.2, .92)], fill=(120, 84, 50, 255), width=lw * 2); d.line([P(.7, .72), P(.8, .92)], fill=(120, 84, 50, 255), width=lw * 2)
     else:
         return None
     m = im.resize((size, size), Image.LANCZOS); _c51[k] = m
