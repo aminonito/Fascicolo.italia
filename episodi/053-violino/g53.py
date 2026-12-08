@@ -8,7 +8,7 @@ import g52, fx
 
 WPL.update({"Cremona": (10.02, 45.13), "Vienna": (16.37, 48.21), "New York": (-74.0, 40.71), "Washington": (-77.04, 38.90),
             "Londra": (-0.13, 51.51), "Tel Aviv": (34.78, 32.08), "Boston": (-71.06, 42.36), "Connecticut": (-73.1, 41.6),
-            "Częstochowa": (19.12, 50.81), "Ginevra": (6.14, 46.20)})
+            "Częstochowa": (19.12, 50.81), "Ginevra": (6.14, 46.20), "Vevey": (6.84, 46.46)})
 _c53 = {}
 
 def spic53(name, size):
