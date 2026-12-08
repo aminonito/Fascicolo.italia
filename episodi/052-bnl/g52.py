@@ -97,6 +97,14 @@ def spic52(name, size):
         d.rounded_rectangle([P(.08, .3), P(.92, .7)], radius=S // 30, fill=(150, 180, 140, 255), outline=INK, width=lw)
         d.ellipse([P(.38, .36), P(.62, .64)], fill=(120, 150, 110, 255), outline=INK, width=lw)
         d.text(P(.5, .5), "$", font=font(OSW, int(S * .16), 700), fill=(30, 60, 30, 255), anchor="mm")
+    elif name == "gear52":                      # ingranaggio: macchinari (schema generico)
+        cx, cy, r0, r1 = .5, .5, .3, .4
+        pts = []
+        for j in range(24):
+            ang = j * math.pi / 12; r = r1 if (j // 2) % 2 == 0 else r0
+            pts.append(P(cx + r * math.cos(ang), cy + r * math.sin(ang)))
+        d.polygon(pts, fill=(150, 150, 158, 255), outline=INK)
+        d.ellipse([P(.38, .38), P(.62, .62)], fill=(60, 60, 66, 255), outline=INK, width=lw)
     else:
         return None
     m = im.resize((size, size), Image.LANCZOS); _c52[k] = m
