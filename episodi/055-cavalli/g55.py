@@ -7,7 +7,7 @@ from g54 import *
 import g54, fx, pon, fi
 
 # ---------------------------------------------------------------- mappa Europa-Mediterraneo (Natural Earth, equirettangolare: schema non in scala)
-pon.WB.update(lon0=-6.0, lon1=34.0, lat0=33.0, lat1=54.0, K=40.0)
+pon.WB.update(lon0=-12.0, lon1=46.0, lat0=28.0, lat1=58.0, K=40.0)
 pon.WPAD = 900
 _psrc = open(pon.__file__).read(); _tree = ast.parse(_psrc)
 for _n in _tree.body:
@@ -193,6 +193,11 @@ def spic55(name, size):
     elif name == "eagle_at":                    # bandiera bianco-rossa generica (Austria, schema)
         d.line([P(.2, .1), P(.2, .94)], fill=INK, width=lw * 2)
         for j, c in enumerate(((200, 40, 40, 255), (240, 240, 236, 255), (200, 40, 40, 255))): d.rectangle([P(.22, .14 + j * .14), P(.82, .28 + j * .14)], fill=c)
+    elif name == "coin":                        # monete d'argento generiche (schema)
+        for j, (x, y) in enumerate(((.38, .56), (.62, .5), (.5, .36))):
+            d.ellipse([P(x - .2, y - .2), P(x + .2, y + .2)], fill=(200, 200, 204, 255), outline=INK, width=lw)
+            d.ellipse([P(x - .14, y - .14), P(x + .14, y + .14)], outline=(140, 140, 146, 255), width=lw)
+            d.line([P(x, y - .09), P(x, y + .09)], fill=(120, 120, 126, 255), width=lw); d.line([P(x - .09, y), P(x + .09, y)], fill=(120, 120, 126, 255), width=lw)
     elif name == "lion":                        # leone alato stilizzato (schema generico)
         d.ellipse([P(.2, .44), P(.76, .74)], fill=GLD, outline=INK, width=lw)
         d.ellipse([P(.6, .26), P(.88, .54)], fill=GLD2, outline=INK, width=lw)
