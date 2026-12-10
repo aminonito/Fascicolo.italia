@@ -28,7 +28,7 @@ def spic56(name, size):
     S = size * 3; im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     P = lambda a, b: (a * S, b * S); lw = max(2, S // 60)
     if name == "ant":                                # formica stilizzata (schema)
-        BK = (52, 40, 34, 255)
+        BK = (176, 104, 52, 255)
         d.ellipse([P(.08, .42), P(.3, .6)], fill=BK)          # testa
         d.ellipse([P(.3, .44), P(.5, .58)], fill=BK)          # torace
         d.ellipse([P(.5, .36), P(.92, .66)], fill=BK)         # addome
