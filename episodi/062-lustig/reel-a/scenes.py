@@ -14,7 +14,7 @@ FT = "Fonti: Smithsonian Magazine · toureiffel.paris · Il Post · Mob Museum �
 
 V = {
  0: [("Nel", "*Parigi*\n1925", "cal:1925|PARIGI"), ("vendette", "*Venduta*", "i:eiffel_x|LA TORRE · SCHEMA"), ("ferro", "Come\n*ferro vecchio*", "i:scrap|ROTTAME · SCHEMA")],
- 1: [("conte.", "Il *conte*", "i:tuxedo|IL \"CONTE\""), ("Victor", "Victor\n*Lustig*", "fig:suit|VICTOR LUSTIG"), ("decine", "*Decine*\ndi nomi falsi", "i:fakepass|NOMI FALSI · SCHEMA")],
+ 1: [("conte.", "Il *conte*", "i:tuxedo|IL \"CONTE\""), ("Victor", "Victor\n*Lustig*", "fig:suit|VICTOR LUSTIG"), ("decine", "*Decine*\ndi nomi falsi", "i:passport|NOMI FALSI · SCHEMA")],
  2: [("Parigi", "Il *giornale*", "i:newspaper|COSTA TROPPO? · SCHEMA"), ("mantenere.", "", "stamp:MANUTENZIONE"), ("vicedirettore", "Il *finto*\nfunzionario", "i:ministry|POSTE E TELEGRAFI · SCHEMA"), ("Poste.", "", "stamp:FALSO")],
  3: [("albergo", "Un albergo\n*di lusso*", "i:hotel|HÔTEL DE CRILLON · SCHEMA"), ("cinque", "*5*\nrottamai", "big:5|COMMERCIANTI DI ROTTAMI"), ("settemila", "*7.000*\ntonnellate", "i:scrap|FERRO DA DEMOLIRE · SCHEMA"), ("segreto.", "", "stamp:SEGRETO")],
  4: [("Uno", "André\n*Poisson*", "fig:man|IL COMPRATORE"), ("Paga,", "*Paga*", "i:franchi|IL PAGAMENTO · SCHEMA"), ("bustarella.", "La\n*bustarella*", "i:bribe|SOTTO IL TAVOLO · SCHEMA"), ("Austria.", "*In fuga*", "map:Parigi>Vienna"), ("vergogna,", "", "stamp:NESSUNA DENUNCIA")],
