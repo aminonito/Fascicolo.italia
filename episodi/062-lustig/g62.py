@@ -127,4 +127,9 @@ def _icon_62(name, size, color=None):
 fx.icon = _icon_62
 
 def cover_folder62(w=520):
-    return cover_folder61(w)
+    h = int(w * 0.78); im = paper(w, h, (196, 160, 104), 62, 0.6); d = ImageDraw.Draw(im)
+    d.text((w * 0.08, h * 0.14), "FASCICOLO N. 062", font=font(TYPE, int(w * 0.05)), fill=(60, 40, 30), anchor="lm")
+    d.text((w * 0.08, h * 0.3), "LA TORRE\nEIFFEL VENDUTA", font=font(SERIF, int(w * 0.085), 700), fill=(40, 30, 25), anchor="la", spacing=6)
+    d.text((w * 0.08, h * 0.8), "1925 · 1935 · 1936 · 1947", font=font(TYPE, int(w * 0.04)), fill=(90, 50, 40), anchor="lm")
+    recon_label(d, w, h)
+    return im
