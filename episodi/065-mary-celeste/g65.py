@@ -154,6 +154,29 @@ def spic65(name, size):
         for k in range(7): d.line([P(.44, .16 + k * .1), P(.56, .16 + k * .1)], fill=INK5, width=lw)
         d.rectangle([P(.2, .84), P(.8, .96)], fill=SEA); d.rectangle([P(.44, .62), P(.56, .84)], fill=(80, 140, 200, 180))
         d.text(P(.78, .64), "3,5", font=font(OSW, S // 10, 700), fill=GOLD5, anchor="mm"); d.text(P(.78, .74), "PIEDI", font=font(OSW, S // 16, 700), fill=GOLD5, anchor="mm")
+    elif name == "pump":
+        d.rectangle([P(.40, .30), P(.60, .92)], fill=(120, 84, 50, 255), outline=INK5, width=lw)
+        d.rectangle([P(.30, .86), P(.70, .96)], fill=(90, 64, 40, 255))
+        d.line([P(.50, .30), P(.86, .14)], fill=(150, 110, 70, 255), width=lw * 4)
+        d.ellipse([P(.46, .26), P(.54, .34)], fill=GOLD5)
+        d.line([P(.40, .44), P(.18, .50)], fill=(120, 84, 50, 255), width=lw * 4)
+        for k in range(3): d.ellipse([P(.10 - k * .02, .54 + k * .08), P(.16 - k * .02, .60 + k * .08)], fill=(120, 170, 220, 255))
+    elif name in ("folder", "folder_x"):
+        d.polygon([P(.10, .26), P(.40, .26), P(.46, .32), P(.90, .32), P(.90, .84), P(.10, .84)], fill=(196, 160, 104, 255), outline=INK5)
+        d.rectangle([P(.16, .38), P(.84, .80)], fill=(236, 226, 200, 255))
+        for k in range(4): d.line([P(.22, .48 + k * .08), P(.78, .48 + k * .08)], fill=(120, 110, 100, 255), width=lw)
+        if name == "folder_x":
+            d.ellipse([P(.62, .12), P(.90, .40)], fill=RED5); d.text(P(.76, .26), "?", font=font(SERIF, S // 6, 700), fill=SAIL, anchor="mm")
+    elif name == "food":
+        for k, (x0, c_) in enumerate([(.10, (170, 140, 96, 255)), (.38, (190, 160, 110, 255)), (.66, (160, 128, 86, 255))]):
+            d.rounded_rectangle([P(x0, .40), P(x0 + .24, .86)], S // 20, fill=c_, outline=INK5, width=lw)
+            d.line([P(x0 + .04, .48), P(x0 + .20, .48)], fill=INK5, width=lw)
+        d.text(P(.5, .26), "VIVERI", font=font(OSW, S // 9, 700), fill=GOLD5, anchor="mm")
+    elif name == "crowd":
+        cols = [(70, 90, 140, 255), (150, 70, 60, 255), (80, 120, 80, 255), (120, 100, 70, 255), (90, 90, 100, 255)]
+        for k, (x, y, s_) in enumerate([(.2, .62, .9), (.38, .56, 1.0), (.56, .60, .95), (.74, .56, 1.0), (.46, .70, .85)]):
+            d.ellipse([P(x - .06 * s_, y - .30 * s_), P(x + .06 * s_, y - .18 * s_)], fill=(220, 190, 150, 255))
+            d.rounded_rectangle([P(x - .09 * s_, y - .16 * s_), P(x + .09 * s_, y + .22 * s_)], S // 30, fill=cols[k])
     elif name == "tree_rings":
         for k in range(8): d.ellipse([P(.5 - .05 * k - .04, .5 - .05 * k - .04), P(.5 + .05 * k + .04, .5 + .05 * k + .04)], outline=(150, 106, 62, 255), width=lw * 2)
         d.ellipse([P(.07, .07), P(.93, .93)], outline=(90, 60, 40, 255), width=lw * 5)
