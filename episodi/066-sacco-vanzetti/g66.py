@@ -90,7 +90,6 @@ def spic66(name, size):
         d.rectangle([P(.24, .46), P(.76, .60)], fill=PAP6, outline=INK6)
         for xx in (.36, .56): d.rectangle([P(xx, .22), P(xx + .08, .46)], fill=RED6, outline=INK6)
         for k_ in range(6): d.ellipse([P(.28 + k_ * .08, .50), P(.32 + k_ * .08, .54)], fill=(60, 60, 70, 255))
-        d.text(P(.5, .90), "1908", font=font(OSW, S // 10, 700), fill=PAP6, anchor="mm")
     elif name == "eyes2":
         for xx in (.3, .7):
             d.ellipse([P(xx - .16, .36), P(xx + .16, .60)], fill=PAP6, outline=INK6, width=lw)
