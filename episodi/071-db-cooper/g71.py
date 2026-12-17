@@ -204,7 +204,7 @@ def spic71(name, size):
             d.rectangle([P(.2 + j * .22, .36), P(.36 + j * .22, .58)], outline=INK, width=lw)
             d.line([P(.22 + j * .22, .54), P(.34 + j * .22, .4 + j * .04)], fill=RD, width=lw * 2)
         d.line([P(.22, .66), P(.78, .66)], fill=GRY, width=lw); d.line([P(.22, .71), P(.6, .71)], fill=GRY, width=lw)
-        d.text(P(.5, .88), "1978 · RICOSTRUZIONE", font=f(.06), fill=PAP, anchor="mm")
+        d.text(P(.5, .88), "RICOSTRUZIONE", font=f(.06), fill=PAP, anchor="mm")
     elif name == "microscope":
         d.rectangle([P(.25, .84), P(.75, .9)], fill=(60, 60, 66, 255))
         d.line([P(.6, .84), P(.6, .4)], fill=(60, 60, 66, 255), width=lw * 4)
