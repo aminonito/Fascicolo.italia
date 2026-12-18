@@ -122,6 +122,11 @@ def spic73(name, size):
             d.ellipse([P(x + .08, .44), P(x + .13, .52)], fill=(220, 200, 150, 255))
             d.text(P(x + .105, .7), lab, font=f(.06), fill=PAP, anchor="mm")
         d.text(P(.5, .85), "4 VERSIONI · SCHEMA", font=f(.06), fill=GD, anchor="mm")
+    elif name == "yard73":                               # distintivo stilizzato, non ufficiale
+        d.polygon([P(.5, .1), P(.8, .22), P(.76, .62), P(.5, .82), P(.24, .62), P(.2, .22)], fill=(40, 50, 90, 255), outline=GD)
+        d.ellipse([P(.38, .3), P(.62, .54)], outline=GD, width=lw * 2)
+        d.text(P(.5, .42), "ARTE", font=f(.06), fill=GD, anchor="mm")
+        d.text(P(.5, .93), "SCOTLAND YARD · SCHEMA", font=f(.06), fill=PAP, anchor="mm")
     elif name == "hotel73":                              # albergo sul fiordo, schema
         d.rectangle([P(.04, .78), P(.96, .9)], fill=FJ)
         d.rectangle([P(.2, .22), P(.8, .78)], fill=(230, 220, 200, 255), outline=INK, width=lw)
@@ -129,7 +134,7 @@ def spic73(name, size):
         for r in range(3):
             for c in range(4):
                 d.rectangle([P(.27 + c * .13, .3 + r * .13), P(.33 + c * .13, .38 + r * .13)], fill=(240, 200, 90, 255) if (r + c) % 2 else GLASS, outline=INK, width=lw)
-        d.text(P(.5, .97), "UN ALBERGO SUL FIORDO · SCHEMA", font=f(.055), fill=PAP, anchor="mm")
+        d.text(P(.5, .97), "UN ALBERGO · SCHEMA", font=f(.055), fill=PAP, anchor="mm")
     else:
         return None
     out = im.resize((size, size), Image.LANCZOS)
