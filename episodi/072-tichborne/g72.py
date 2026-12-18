@@ -64,7 +64,7 @@ def spic72(name, size):
         d.rectangle([P(.2, .06), P(.8, .94)], fill=PAP, outline=INK, width=lw)
         d.text(P(.5, .14), "RICOMPENSA", font=f(.08), fill=INK, anchor="mm")
         d.line([P(.24, .2), P(.76, .2)], fill=INK, width=lw)
-        lines = ["CERCASI NOTIZIE DI", "ROGER C. TICHBORNE", "NATO NEL 1829", "PARTITO DA RIO", "SULLA «BELLA»", "APRILE 1854"] if name == "ad72" else ["MISSING FRIENDS", "AGENZIA DI SYDNEY", "CAPELLI CASTANO", "MOLTO CHIARO", "OCCHI AZZURRI", "«GENEROSA RICOMPENSA»"]
+        lines = ["CERCASI NOTIZIE DI", "ROGER C. TICHBORNE", "NATO NEL 1829", "PARTITO DA RIO", "SULLA «BELLA»", "APRILE 1854"] if name == "ad72" else ["CERCASI NOTIZIE", "DI UN GIOVANE", "CAPELLI CASTANO", "MOLTO CHIARO", "OCCHI AZZURRI", "«GENEROSA RICOMPENSA»"]
         for j, s_ in enumerate(lines):
             d.text(P(.5, .3 + j * .09), s_, font=ft(.045), fill=INK, anchor="mm")
         d.text(P(.5, .87), "RICOSTRUZIONE GRAFICA", font=f(.04), fill=RD, anchor="mm")
