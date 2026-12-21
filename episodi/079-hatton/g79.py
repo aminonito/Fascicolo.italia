@@ -253,7 +253,7 @@ def section_img(n):
         y = 210 + j * 52; c = (200, 50, 40, 255) if opened >= (j + 1) * 7.3 else (70, 74, 80, 255)
         d.rectangle([1360, y, 1420, y + 42], fill=c, outline=(200, 190, 170, 255), width=2)
     d.text((1390, 760), f"{opened}/73", font=font(OSW, 34, 700), fill=GD, anchor="mm")
-    d.text((640, 830), tit, font=font(OSW, 30, 700), fill=WHITE + (255,), anchor="mm")
-    d.text((W_ - 20, H_ - 14), "schema · non in scala · posizioni indicative", font=fs, fill=(170, 160, 140, 255), anchor="rs")
+    d.text((520, 830), tit, font=font(OSW, 30, 700), fill=WHITE + (255,), anchor="mm")
+    d.text((W_ - 20, 50), "schema · non in scala · posizioni indicative", font=fs, fill=(170, 160, 140, 255), anchor="rm")
     _sec[n] = im
     return im
