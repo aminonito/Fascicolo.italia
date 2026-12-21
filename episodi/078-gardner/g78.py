@@ -47,9 +47,9 @@ def spic78(name, size):
     P = lambda a, b: (a * S, b * S); lw = max(2, S // 90)
     f = lambda r, w=700: font(OSW, int(S * r), w)
     lab = None
-    if name in ("gilt78", "gilt78_empty"):                     # cornice dorata, piena o vuota
-        _gilt(d, P, lw, .18, .1, .82, .84, empty=(name == "gilt78_empty"))
-        lab = "LA CORNICE VUOTA" if name == "gilt78_empty" else "CORNICE · SCHEMA"
+    if name in ("gilt78", "gilt78_empty", "gilt78_bare"):      # cornice dorata, piena o vuota
+        _gilt(d, P, lw, .18, .1, .82, .84, empty=(name != "gilt78"))
+        lab = None if name == "gilt78_bare" else ("LA CORNICE VUOTA" if name == "gilt78_empty" else "CORNICE · SCHEMA")
     elif name == "frames78":                                  # la parete con le cornici vuote
         d.rectangle([P(.04, .1), P(.96, .82)], fill=(110, 40, 40, 255), outline=INK, width=lw)
         for (x0, y0, x1, y1) in [(.1, .18, .36, .5), (.42, .14, .6, .4), (.66, .2, .9, .46), (.4, .48, .62, .76)]:
@@ -176,11 +176,10 @@ def spic78(name, size):
         d.ellipse([P(.7, .38), P(.82, .5)], fill=RD, outline=INK, width=lw)
         d.text(P(.76, .3), "ALLARME", font=f(.05), fill=RD, anchor="mm")
         lab = "LA SCRIVANIA DI SICUREZZA · SCHEMA"
-    elif name == "tape78":                                    # il nastro adesivo
-        d.ellipse([P(.22, .22), P(.78, .78)], fill=(150, 150, 156, 255), outline=INK, width=lw)
-        d.ellipse([P(.38, .38), P(.62, .62)], fill=(0, 0, 0, 0), outline=INK, width=lw)
-        d.polygon([P(.7, .62), P(.92, .82), P(.86, .88), P(.64, .7)], fill=(150, 150, 156, 255), outline=INK)
-        d.rectangle([P(.4, .4), P(.6, .6)], fill=(0,0,0,0))
+    elif name == "tape78":                                    # il rotolo di nastro adesivo
+        d.ellipse([P(.18, .2), P(.66, .68)], fill=(160, 160, 166, 255), outline=INK, width=lw)
+        d.ellipse([P(.3, .32), P(.54, .56)], fill=(70, 70, 76, 255), outline=INK, width=lw)
+        d.polygon([P(.42, .62), P(.9, .62), P(.86, .7), P(.9, .78), P(.42, .78)], fill=(160, 160, 166, 255), outline=INK)
         lab = "NASTRO ADESIVO · SCHEMA"
     elif name == "sensor78":                                  # i tabulati dei sensori di movimento
         d.rectangle([P(.24, .08), P(.76, .88)], fill=(240, 236, 220, 255), outline=INK, width=lw)
@@ -261,6 +260,12 @@ def spic78(name, size):
         for j in range(4): d.text(P(.26, .24 + .08 * j), ["01:24 PORTA", "01:48 SALA", "01:51 GALL.", "02:45 PORTA"][j], font=font(TYPE, int(S * .045)), fill=(120, 230, 140, 255), anchor="lm")
         d.rectangle([P(.42, .6), P(.58, .7)], fill=GRY); d.rectangle([P(.28, .7), P(.72, .76)], fill=GRY)
         lab = "IL COMPUTER · I DATI RESTANO"
+    elif name == "clima78":                                   # termometro e umidità: il clima delle sale
+        d.rounded_rectangle([P(.42, .12), P(.58, .7)], radius=S * .08, fill=PAP, outline=INK, width=lw)
+        d.ellipse([P(.36, .62), P(.64, .88)], fill=RD, outline=INK, width=lw)
+        d.rectangle([P(.47, .4), P(.53, .7)], fill=RD)
+        d.polygon([P(.76, .3), P(.84, .46), P(.68, .46)], fill=(80, 140, 210, 255)); d.ellipse([P(.68, .4), P(.84, .54)], fill=(80, 140, 210, 255))
+        lab = "CLIMA DELLE SALE · SCHEMA"
     elif name == "harvard78":                                 # l'università / l'asta a Parigi se si cambia
         d.rectangle([P(.16, .3), P(.84, .8)], fill=(150, 40, 40, 255), outline=INK, width=lw)
         d.polygon([P(.12, .3), P(.5, .12), P(.88, .3)], fill=(170, 60, 50, 255), outline=INK)
