@@ -222,6 +222,11 @@ def spic80(name, size):
         d.rectangle([P(.2, .26), P(.7, .68)], fill=(100, 140, 170, 255))
         d.ellipse([P(.74, .3), P(.82, .38)], fill=GD); d.line([P(.4, .2), P(.3, .06)], fill=INK, width=lw); d.line([P(.5, .2), P(.6, .06)], fill=INK, width=lw)
         lab = "IN TV A NEW YORK"
+    elif name == "tvg80":            # televisore generico
+        d.rounded_rectangle([P(.14, .2), P(.86, .74)], radius=int(S * .04), fill=(60, 60, 66, 255), outline=INK, width=lw)
+        d.rectangle([P(.2, .26), P(.7, .68)], fill=(100, 140, 170, 255))
+        d.ellipse([P(.74, .3), P(.82, .38)], fill=GD); d.line([P(.4, .2), P(.3, .06)], fill=INK, width=lw); d.line([P(.5, .2), P(.6, .06)], fill=INK, width=lw)
+        lab = "TV E DOCUMENTARI"
     elif name == "satire80":         # maschere del teatro per film e satira
         d.ellipse([P(.12, .22), P(.52, .66)], fill=WHT, outline=INK, width=lw)
         d.ellipse([P(.48, .3), P(.88, .74)], fill=GD, outline=INK, width=lw)
@@ -293,7 +298,7 @@ def shelf_img(n):
     d.rectangle([1130, 220, 1290, 700], outline=(200, 190, 170, 255), width=3)
     hh = int(476 * min(1, mln / 9.3))
     if hh: d.rectangle([1133, 697 - hh, 1287, 697], fill=(200, 50, 40, 255))
-    txt = (f"{mln:.2f}".replace(".", ",") if mln < 1 else f"{mln:.2f}".rstrip("0").rstrip(".").replace(".", ",")) + " MLN"
+    txt = "—" if mln == 0 else ((f"{mln:.2f}".rstrip("0").rstrip(".").replace(".", ",")) + " MLN")
     d.text((1210, 740), txt, font=font(OSW, 44, 700), fill=WHITE + (255,), anchor="mm")
     if note: d.text((1210, 790), note, font=fs, fill=(200, 190, 170, 255), anchor="mm")
     d.text((W_ - 20, 40), "schema · non in scala · cifre dalle fonti", font=fs, fill=(170, 160, 140, 255), anchor="rm")
