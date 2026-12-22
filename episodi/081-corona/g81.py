@@ -227,8 +227,18 @@ def spic81(name, size):
         d.rectangle([P(.14, .2), P(.86, .8)], fill=(196, 160, 104, 255), outline=INK, width=lw)
         d.text(P(.5, .4), "1927", font=f(.12), fill=INK, anchor="mm"); d.text(P(.5, .58), "APPUNTO RISERVATO", font=f(.05), fill=RD, anchor="mm")
         lab = "ARCHIVI NAZIONALI · SCHEMA"
+    elif name == "box81":              # cofanetto di mogano con rinforzi d'ottone
+        d.rectangle([P(.14, .4), P(.86, .76)], fill=(110, 50, 30, 255), outline=INK, width=lw)
+        d.rectangle([P(.14, .3), P(.86, .42)], fill=(130, 60, 36, 255), outline=INK, width=lw)
+        for x in (.14, .8): d.rectangle([P(x, .3), P(x + .06, .76)], fill=GD, outline=INK)
+        d.rectangle([P(.46, .42), P(.54, .52)], fill=GD, outline=INK)
+        lab = "IL COFANETTO DI MOGANO · SCHEMA"
+    elif name == "report81":
+        d.rectangle([P(.14, .2), P(.86, .8)], fill=(196, 160, 104, 255), outline=INK, width=lw)
+        d.text(P(.5, .4), "1907", font=f(.12), fill=INK, anchor="mm"); d.text(P(.5, .58), "RAPPORTO · SCOTLAND YARD", font=f(.045), fill=RD, anchor="mm")
+        lab = "IL RAPPORTO DI KANE · SCHEMA"
     elif name == "question81":
-        d.text(P(.5, .46), "?", font=f(.6), fill=GD, anchor="mm"); lab = "DOVE SONO?"
+        d.text(P(.5, .46), "?", font=f(.6), fill=GD, anchor="mm"); lab = None
     elif name == "pound81":
         for j, (x, y) in enumerate([(.14, .52), (.42, .52), (.28, .36), (.56, .36)]):
             d.rectangle([P(x, y), P(x + .3, y + .14)], fill=(230, 226, 214, 255), outline=INK, width=lw)
@@ -322,7 +332,7 @@ def plan81_img(n):
     if n >= 6:
         d.rectangle([1005, 600, 1060, 650], fill=(200, 60, 50, 160)); d.text((1190, 620), "6/7 APERTA", font=font(OSW, 24, 700), fill=RD, anchor="mm")
     if n >= 7:
-        st = stamp_img("VUOTA", size=120, rot=-12); im.alpha_composite(st, (760 - st.width // 2, 270 - st.height // 2))
+        st = stamp_img("VUOTA", size=120, rot=-12); im.alpha_composite(st, (760 - st.width // 2, 630 - st.height // 2))
     d.text((W_ - 20, H_ - 20), "schema semplificato · non in scala · disposizione indicativa", font=fs, fill=(170, 160, 140, 255), anchor="rs")
     _plan[n] = im
     return im
