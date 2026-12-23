@@ -78,6 +78,21 @@ def spic83(name, size):
     lab = None
     if name == "poly83":
         _poly(d, P, lw, .06, .18, .94, .78); lab = "IL POLITTICO · SCHEMA"
+    elif name == "versions83":
+        for j, x in enumerate([.3, .5, .7]):
+            d.rectangle([P(x - .14, .2 + j * .04), P(x + .14, .7 + j * .04)], fill=PAP, outline=INK, width=lw)
+            for q in range(4): d.line([P(x - .1, .3 + j * .04 + q * .08), P(x + .1, .3 + j * .04 + q * .08)], fill=(120, 110, 90, 255), width=lw)
+        d.text(P(.5, .84), "?", font=f(.14), fill=RD, anchor="mm")
+        lab = "VERSIONI DISCORDANTI"
+    elif name == "door83b":
+        d.rectangle([P(.28, .12), P(.72, .86)], fill=DOAK, outline=INK, width=lw * 2)
+        d.line([P(.5, .12), P(.5, .86)], fill=INK, width=lw)
+        d.rectangle([P(.54, .46), P(.64, .58)], fill=GD, outline=INK, width=lw)
+        lab = "PORTA DELLA CAPPELLA"
+    elif name == "de83":
+        d.rectangle([P(.16, .26), P(.84, .7)], fill=(60, 64, 72, 255), outline=PAP, width=lw * 2)
+        d.text(P(.5, .48), "GERMANIA", font=f(.1), fill=PAP, anchor="mm")
+        lab = "SCHEMA"
     elif name == "poly83_x":
         _poly(d, P, lw, .06, .18, .94, .78, missing=True); lab = "UN PANNELLO MANCA"
     elif name == "poly83_hl":
@@ -387,4 +402,70 @@ def cover_folder83(w=520):
     d.text((w * 0.08, h * 0.3), "I GIUSTI\nGIUDICI", font=font(SERIF, int(w * 0.08), 700), fill=(40, 30, 25), anchor="la", spacing=6)
     d.text((w * 0.08, h * 0.8), "GAND · 1934", font=font(TYPE, int(w * 0.04)), fill=(90, 50, 40), anchor="lm")
     recon_label(d, w, h)
+    return im
+
+# ---------------- SCENOGRAFIA PRINCIPALE: la cappella Vijd nella notte del furto (pianta semplificata), che si riempie scena dopo scena
+PSTEPS = [
+    ("LA CAPPELLA VIJD · 1934 · PIANTA SEMPLIFICATA", "schema non in scala · disposizione indicativa"),
+    ("NOTTE TRA IL 10 E L'11 APRILE 1934", "la cattedrale è chiusa e vuota"),
+    ("QUALCUNO ENTRA NELLA CAPPELLA", "percorso ipotetico · ricostruzione"),
+    ("MATTINA DELL'11 APRILE: LA SCOPERTA", "il sagrestano trova la serratura forzata"),
+    ("DI FRONTE: UN ALTRO FURTO", "una bottega di formaggi · secondo più fonti"),
+    ("2 UOMINI CON UN PACCO E UN TELO NERO", "secondo il testimone · non verificato"),
+]
+_plan = {}
+def plan83_img(n):
+    if n in _plan: return _plan[n]
+    tit, note = PSTEPS[n]
+    W_, H_ = 1500, 820
+    im = Image.new("RGBA", (W_, H_), (30, 34, 40, 255)); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W_ - 1, H_ - 1], outline=(120, 110, 90, 255), width=3)
+    fs = font(COURR, 22); fl = font(OSW, 28, 700); fb = font(OSW, 36, 700)
+    d.text((50, 46), tit, font=fb, fill=GD, anchor="lm")
+    d.text((50, 92), note, font=fs, fill=(200, 190, 170, 255), anchor="lm")
+    # navata e cappella
+    d.rectangle([80, 150, 1000, 700], fill=(58, 60, 66, 255), outline=(170, 164, 150, 255), width=4)
+    d.text((300, 680), "NAVATA · CATTEDRALE DI SAN BAVONE", font=fl, fill=(170, 164, 150, 255), anchor="ms")
+    if n >= 1:
+        ov = Image.new("RGBA", (920, 550), (0, 0, 40, 90)); im.alpha_composite(ov, (80, 150))
+        d.ellipse([920, 560, 970, 610], fill=(230, 230, 200, 255)); d.ellipse([935, 552, 985, 602], fill=(46, 48, 62, 255))
+    d.rectangle([560, 190, 960, 470], fill=(74, 70, 64, 255), outline=(200, 190, 170, 255), width=4)
+    d.text((760, 220), "CAPPELLA VIJD", font=fl, fill=PAP, anchor="mm")
+    # polittico
+    pw = Image.new("RGBA", (300, 150), (0, 0, 0, 0)); pd = ImageDraw.Draw(pw)
+    _poly(pd, lambda a, b: (a * 300, b * 150 * 2), 2, .02, .02, .98, .48, missing=(n >= 3))
+    im.alpha_composite(pw, (610, 250))
+    # porta con serratura
+    d.rectangle([700, 462, 820, 478], fill=(150, 110, 64, 255), outline=INK)
+    d.ellipse([750, 458, 770, 482], fill=(GD if n < 3 else RD))
+    if n >= 3:
+        d.line([738, 448, 782, 492], fill=RD, width=6); d.line([782, 448, 738, 492], fill=RD, width=6)
+        d.text((880, 500), "FORZATA", font=fl, fill=RD, anchor="lm")
+    # uscita e strada
+    d.rectangle([80, 720, 1420, 790], fill=(70, 70, 74, 255))
+    d.text((1180, 755), "STRADA", font=fl, fill=PAP, anchor="mm")
+    d.rectangle([40, 560, 90, 640], fill=(150, 110, 64, 255), outline=INK)
+    if n >= 2:
+        pts = [(110, 600), (400, 600), (760, 520), (760, 400)]
+        for p, q in zip(pts, pts[1:]):
+            for t in range(0, 100, 12):
+                x0 = p[0] + (q[0] - p[0]) * t / 100; y0 = p[1] + (q[1] - p[1]) * t / 100
+                x1 = p[0] + (q[0] - p[0]) * (t + 6) / 100; y1 = p[1] + (q[1] - p[1]) * (t + 6) / 100
+                d.line([x0, y0, x1, y1], fill=RD, width=6)
+    if n >= 3:
+        d.ellipse([400, 470, 440, 510], fill=SKIN, outline=INK, width=2); d.rectangle([396, 510, 444, 580], fill=(70, 60, 50, 255))
+        d.text((420, 600), "SAGRESTANO", font=font(OSW, 22, 700), fill=PAP, anchor="mt")
+    if n >= 4:
+        d.rectangle([1080, 200, 1420, 440], fill=(90, 70, 52, 255), outline=PAP, width=3)
+        d.text((1250, 240), "BOTTEGA", font=fl, fill=PAP, anchor="mm")
+        ic = spic83("cheese83", 150).copy(); ic = ic.crop((0, 0, 150, 130)); im.alpha_composite(ic, (1175, 270))
+        d.text((1250, 470), "UN ALTRO FURTO", font=fl, fill=GD, anchor="mm")
+    if n >= 5:
+        for x in (300, 360):
+            d.ellipse([x - 16, 736, x + 16, 768], fill=SKIN, outline=INK)
+        d.rectangle([270, 700, 390, 730], fill=(10, 10, 12, 255), outline=(120, 120, 120, 255), width=2)
+        d.line([1080, 440, 400, 720], fill=GD, width=3)
+        d.text((700, 640), "VISTI DAL TESTIMONE?", font=font(OSW, 26, 700), fill=GD, anchor="mm")
+    d.text((W_ - 20, H_ - 12), "schema semplificato · non in scala · ricostruzione a scopo divulgativo", font=fs, fill=(170, 160, 140, 255), anchor="rs")
+    _plan[n] = im
     return im
