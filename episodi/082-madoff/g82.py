@@ -218,6 +218,19 @@ def spic82(name, size):
         d.polygon([P(.3, .14), P(.7, .14), P(.52, .48), P(.7, .84), P(.3, .84), P(.48, .48)], fill=(230, 220, 190, 255), outline=INK)
         d.polygon([P(.36, .2), P(.64, .2), P(.5, .44)], fill=GD); d.polygon([P(.38, .8), P(.62, .8), P(.5, .62)], fill=GD)
         lab = None
+    elif name == "court82":
+        d.polygon([P(.14, .3), P(.5, .1), P(.86, .3)], fill=(200, 190, 170, 255), outline=INK)
+        d.rectangle([P(.14, .3), P(.86, .36)], fill=(200, 190, 170, 255), outline=INK, width=lw)
+        for x in [.2, .34, .48, .62, .76]: d.rectangle([P(x, .38), P(x + .05, .74)], fill=(200, 190, 170, 255), outline=INK, width=lw)
+        d.rectangle([P(.1, .74), P(.9, .82)], fill=(200, 190, 170, 255), outline=INK, width=lw)
+        d.line([P(.5, .14), P(.5, .27)], fill=INK, width=lw); d.line([P(.42, .18), P(.58, .18)], fill=INK, width=lw)
+        d.arc([P(.39, .17), P(.45, .25)], 0, 180, fill=INK, width=lw); d.arc([P(.55, .17), P(.61, .25)], 0, 180, fill=INK, width=lw)
+        lab = "TRIBUNALE FEDERALE · SCHEMA"
+    elif name == "prison82":
+        d.rectangle([P(.16, .2), P(.84, .82)], fill=(70, 74, 82, 255), outline=INK, width=lw * 2)
+        for x in [.24, .34, .44, .54, .64, .74]: d.line([P(x, .22), P(x, .8)], fill=(170, 174, 182, 255), width=lw * 3)
+        d.line([P(.16, .4), P(.84, .4)], fill=(170, 174, 182, 255), width=lw * 2)
+        lab = "IL CARCERE · SCHEMA"
     elif name == "question82":
         d.ellipse([P(.2, .14), P(.8, .74)], fill=(60, 64, 76, 255), outline=GD, width=lw * 2)
         d.text(P(.5, .44), "?", font=f(.36), fill=GD, anchor="mm"); lab = None
