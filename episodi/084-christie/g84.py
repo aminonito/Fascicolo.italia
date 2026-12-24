@@ -308,6 +308,51 @@ def spic84(name, size):
         d.rounded_rectangle([P(.18, .2), P(.82, .8)], radius=int(S * .04), fill=(40, 46, 56, 255), outline=GD, width=lw * 2)
         d.text(P(.5, .5), "?", font=f(.3), fill=GD, anchor="mm")
         lab = "COSA RESTA"
+    elif name == "book84_bio":
+        _book(d, P, lw, .26, .12, .74, .84, "UNA\nBIOGRAFIA", col=(70, 60, 90, 255)); lab = "SCHEMA · NON LA COPERTINA"
+    elif name == "war84":
+        d.line([P(.04, .74), P(.96, .74)], fill=(110, 90, 60, 255), width=lw * 6)
+        for x in (.2, .5, .8): d.line([P(x, .52), P(x, .76)], fill=(90, 70, 50, 255), width=lw * 2)
+        for q in range(12):
+            x = .06 + q * .075; d.arc([P(x, .5), P(x + .08, .62)], 0, 360, fill=(170, 170, 176, 255), width=lw)
+        d.chord([P(.34, .2), P(.66, .5)], 180, 360, fill=(90, 100, 70, 255), outline=INK)
+        d.line([P(.28, .35), P(.72, .35)], fill=(90, 100, 70, 255), width=lw * 3)
+        lab = "LA GRANDE GUERRA · SCHEMA"
+    elif name == "police84":
+        for x in (.34, .66):
+            _man(d, P, lw, x, .86, .66, body=(40, 50, 80, 255), cap=(30, 36, 60, 255))
+        lab = "LA POLIZIA · SAGOME"
+    elif name == "globe84":
+        d.ellipse([P(.2, .16), P(.8, .76)], fill=(50, 90, 140, 255), outline=INK, width=lw)
+        d.ellipse([P(.38, .16), P(.62, .76)], outline=(150, 180, 220, 255), width=lw)
+        d.line([P(.2, .46), P(.8, .46)], fill=(150, 180, 220, 255), width=lw)
+        d.ellipse([P(.5, .6), P(.56, .66)], fill=RD)
+        lab = "CITTÀ DEL CAPO, DICE LEI"
+    elif name == "school84":
+        d.rectangle([P(.16, .36), P(.84, .82)], fill=(200, 180, 150, 255), outline=INK, width=lw)
+        d.polygon([P(.1, .38), P(.5, .14), P(.9, .38)], fill=(110, 60, 50, 255), outline=INK)
+        for x in (.28, .5, .72): d.rectangle([P(x - .06, .46), P(x + .06, .6)], fill=(250, 230, 170, 255), outline=INK, width=lw)
+        d.rectangle([P(.45, .66), P(.55, .82)], fill=(90, 60, 40, 255))
+        lab = "SCUOLE · SCHEMA"
+    elif name == "torn84":
+        d.polygon([P(.14, .18), P(.48, .18), P(.44, .4), P(.5, .56), P(.42, .84), P(.14, .84)], fill=PAP, outline=INK)
+        d.polygon([P(.56, .2), P(.88, .2), P(.88, .86), P(.52, .86), P(.6, .58), P(.54, .42)], fill=PAP, outline=INK)
+        for q in range(5):
+            d.line([P(.2, .3 + q * .1), P(.4, .3 + q * .1)], fill=(120, 110, 90, 255), width=lw)
+            d.line([P(.64, .32 + q * .1), P(.82, .32 + q * .1)], fill=(120, 110, 90, 255), width=lw)
+        lab = "UNA LETTERA DISTRUTTA?"
+    elif name == "phone84":
+        d.rounded_rectangle([P(.34, .1), P(.66, .86)], radius=int(S * .04), fill=(30, 30, 34, 255), outline=(170, 170, 176, 255), width=lw * 2)
+        for q, w_ in enumerate((.22, .16, .2)):
+            d.rounded_rectangle([P(.39, .2 + q * .18), P(.39 + w_, .32 + q * .18)], radius=int(S * .02), fill=(90, 120, 170, 255))
+        d.text(P(.78, .3), "?", font=f(.14), fill=RD, anchor="mm"); d.text(P(.22, .5), "!", font=f(.14), fill=GD, anchor="mm")
+        lab = "VOCI SUI SOCIAL"
+    elif name == "copy84":
+        d.rectangle([P(.24, .14), P(.8, .84)], fill=PAP, outline=INK, width=lw)
+        d.rectangle([P(.18, .2), P(.74, .9)], fill=(246, 238, 216, 255), outline=INK, width=lw)
+        d.text(P(.46, .3), "DENUNCIA", font=f(.06), fill=INK, anchor="mm")
+        for q in range(5): d.line([P(.24, .42 + q * .08), P(.68, .42 + q * .08)], fill=(150, 140, 120, 255), width=lw)
+        lab = "COPIA A CHI DENUNCIA"
     else:
         return None
     if lab: d.text(P(.5, .95), lab, font=f(.05 if len(lab) < 26 else .04), fill=PAP, anchor="mm")
