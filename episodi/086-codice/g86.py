@@ -180,7 +180,7 @@ def spic86(name, size):
         for q in range(3): d.rectangle([P(.2 + q * .08, .7 - q * .04), P(.34 + q * .08, .88)], fill=(170, 60, 50, 255) if q == 1 else (180, 170, 150, 255), outline=INK)
         d.rectangle([P(.55, .66), P(.8, .88)], fill=(170, 140, 90, 255), outline=INK, width=lw)
         d.ellipse([P(.5, .44), P(.7, .62)], fill=(60, 60, 60, 255), outline=INK, width=lw); d.text(P(.6, .53), "?", font=f(.1), fill=GD, anchor="mm")
-        lab = "MATTONI, SACCHI, SCATOLE · SCHEMA"
+        lab = "DENTRO IL GARAGE · SCHEMA"
     elif name == "bag86":
         d.polygon([P(.24, .3), P(.76, .3), P(.84, .88), P(.16, .88)], fill=(60, 60, 66, 230), outline=INK)
         d.polygon([P(.3, .3), P(.4, .14), P(.5, .26), P(.6, .12), P(.7, .3)], fill=(70, 70, 76, 230), outline=INK)
