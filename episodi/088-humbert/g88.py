@@ -166,6 +166,68 @@ def spic88(name, size):
         d.text(P(.5, .56), "BROADWAY", font=f(.1), fill=INK, anchor="mm")
         d.text(P(.5, .7), "NEW YORK", font=f(.06, 400), fill=(100, 90, 70, 255), anchor="mm")
         lab = "L'INDIRIZZO DATO DA THÉRÈSE"
+    elif name == "parl88":
+        d.rectangle([P(.12, .4), P(.88, .8)], fill=(222, 214, 190, 255), outline=INK, width=lw)
+        d.polygon([P(.08, .4), P(.92, .4), P(.5, .2)], fill=(200, 190, 166, 255), outline=INK)
+        for x in (.2, .32, .44, .56, .68, .8):
+            d.rectangle([P(x - .025, .44), P(x + .025, .78)], fill=(240, 234, 214, 255), outline=INK)
+        d.line([P(.5, .2), P(.5, .06)], fill=INK, width=lw)
+        for q, c in enumerate([(40, 70, 160, 255), (240, 240, 240, 255), (200, 40, 40, 255)]):
+            d.rectangle([P(.5 + q * .05, .06), P(.55 + q * .05, .13)], fill=c, outline=INK)
+        d.rectangle([P(.06, .8), P(.94, .86)], fill=(170, 160, 140, 255), outline=INK)
+        lab = "IL PARLAMENTO · SCHEMA"
+    elif name == "court88":
+        d.rectangle([P(.14, .42), P(.86, .82)], fill=(214, 206, 186, 255), outline=INK, width=lw)
+        d.polygon([P(.1, .42), P(.9, .42), P(.5, .22)], fill=(190, 180, 160, 255), outline=INK)
+        for x in (.24, .38, .62, .76):
+            d.rectangle([P(x - .03, .46), P(x + .03, .8)], fill=(236, 230, 210, 255), outline=INK)
+        d.rectangle([P(.44, .58), P(.56, .82)], fill=(90, 60, 40, 255), outline=INK)
+        d.text(P(.5, .34), "TRIBUNALE", font=f(.045), fill=INK, anchor="mm")
+        lab = "IL TRIBUNALE · SCHEMA"
+    elif name == "couple88":
+        for x, col, hat in ((.38, (50, 50, 60, 255), True), (.62, DRESS, False)):
+            d.ellipse([P(x - .07, .22), P(x + .07, .36)], fill=SKIN, outline=INK, width=lw)
+            if hat: d.rectangle([P(x - .06, .14), P(x + .06, .23)], fill=INK)
+            else: d.ellipse([P(x - .08, .16), P(x + .08, .26)], fill=(60, 40, 30, 255))
+            d.polygon([P(x - .07, .38), P(x + .07, .38), P(x + .12 + (.04 if not hat else 0), .86), P(x - .12 - (.04 if not hat else 0), .86)], fill=col, outline=INK)
+        lab = "IL MATRIMONIO · SAGOME"
+    elif name == "tv88":
+        d.rectangle([P(.16, .2), P(.84, .72)], fill=(60, 50, 40, 255), outline=INK, width=lw)
+        d.rectangle([P(.22, .26), P(.7, .66)], fill=(140, 170, 180, 255), outline=INK, width=lw)
+        d.line([P(.4, .2), P(.3, .06)], fill=INK, width=lw); d.line([P(.6, .2), P(.7, .06)], fill=INK, width=lw)
+        d.ellipse([P(.74, .34), P(.8, .4)], fill=GD); d.ellipse([P(.74, .48), P(.8, .54)], fill=GD)
+        lab = "LA TELEVISIONE · SCHEMA"
+    elif name == "film88":
+        d.rectangle([P(.1, .3), P(.9, .7)], fill=(30, 30, 30, 255), outline=INK, width=lw)
+        for x in range(9):
+            d.rectangle([P(.13 + x * .085, .33), P(.17 + x * .085, .37)], fill=PAP)
+            d.rectangle([P(.13 + x * .085, .63), P(.17 + x * .085, .67)], fill=PAP)
+        d.rectangle([P(.3, .4), P(.7, .6)], fill=(90, 110, 140, 255))
+        d.text(P(.5, .5), "1983", font=f(.07), fill=WHT, anchor="mm")
+        lab = "IL FILM · SCHEMA"
+    elif name == "desk88":
+        d.rectangle([P(.1, .5), P(.9, .58)], fill=(120, 80, 50, 255), outline=INK, width=lw)
+        for x in (.14, .8): d.rectangle([P(x, .58), P(x + .06, .86)], fill=(100, 66, 40, 255), outline=INK)
+        d.rectangle([P(.3, .4), P(.55, .5)], fill=NOTE, outline=INK)
+        d.line([P(.6, .48), P(.72, .36)], fill=INK, width=lw * 2)
+        lab = "LO STUDIO DEL MINISTRO · SCHEMA"
+    elif name == "suitcase88":
+        d.rectangle([P(.16, .34), P(.84, .8)], fill=(120, 80, 50, 255), outline=INK, width=lw)
+        d.rectangle([P(.4, .24), P(.6, .34)], outline=INK, width=lw * 2)
+        for x in (.3, .7): d.rectangle([P(x - .03, .34), P(x + .03, .8)], fill=(80, 50, 30, 255))
+        lab = "LA FUGA · SCHEMA"
+    elif name == "book88":
+        d.rectangle([P(.26, .14), P(.74, .86)], fill=(110, 40, 40, 255), outline=INK, width=lw)
+        d.rectangle([P(.3, .14), P(.34, .86)], fill=(80, 30, 30, 255))
+        d.rectangle([P(.4, .3), P(.68, .44)], outline=GD, width=lw)
+        lab = "UN LIBRO · SCHEMA"
+    elif name == "yacht88":
+        d.polygon([P(.1, .6), P(.9, .6), P(.78, .74), P(.22, .74)], fill=(240, 240, 236, 255), outline=INK)
+        d.rectangle([P(.34, .5), P(.6, .6)], fill=(230, 226, 214, 255), outline=INK)
+        d.line([P(.5, .5), P(.5, .14)], fill=INK, width=lw)
+        d.polygon([P(.52, .16), P(.52, .48), P(.76, .48)], fill=(240, 234, 214, 255), outline=INK)
+        d.rectangle([P(0, .74), P(1, .8)], fill=(50, 80, 120, 255))
+        lab = "LO YACHT · SCHEMA"
     else:
         return None
     if lab: d.text(P(.5, .96), lab, font=f(.05 if len(lab) < 26 else .04), fill=PAP, anchor="mm")
