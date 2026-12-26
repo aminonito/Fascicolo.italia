@@ -172,6 +172,22 @@ def spic89(name, size):
         d.line([P(.5, .06), P(.5, .94)], fill=INK, width=lw)
         d.ellipse([P(.44, .46), P(.48, .5)], fill=GD); d.ellipse([P(.52, .46), P(.56, .5)], fill=GD)
         lab = "UN ARMADIO IN CAMERA · SCHEMA"
+    elif name == "ir89":
+        d.rectangle([P(.06, .3), P(.16, .7)], fill=(70, 70, 76, 255), outline=INK, width=lw)
+        d.rectangle([P(.84, .3), P(.94, .7)], fill=(70, 70, 76, 255), outline=INK, width=lw)
+        for y in (.4, .5, .6): d.line([P(.16, y), P(.84, y)], fill=(220, 50, 40, 200), width=lw * 2)
+        d.ellipse([P(.09, .44), P(.13, .48)], fill=(230, 60, 50, 255))
+        lab = "ALLARME A INFRAROSSI · SCHEMA"
+    elif name == "film89":
+        d.rectangle([P(.1, .4), P(.9, .86)], fill=(40, 40, 44, 255), outline=INK, width=lw)
+        d.polygon([P(.1, .4), P(.9, .4), P(.86, .2), P(.06, .2)], fill=(230, 230, 230, 255), outline=INK)
+        for q in range(4): d.polygon([P(.12 + q * .2, .2), P(.22 + q * .2, .2), P(.26 + q * .2, .4), P(.16 + q * .2, .4)], fill=(30, 30, 30, 255))
+        d.text(P(.5, .63), "CINEMA", font=f(.1), fill=(230, 230, 230, 255), anchor="mm")
+        lab = "IL FILM · SCHEMA"
+    elif name == "pub89":
+        d.polygon([P(.34, .2), P(.66, .2), P(.62, .86), P(.38, .86)], fill=(200, 140, 50, 255), outline=INK)
+        d.rectangle([P(.34, .14), P(.66, .26)], fill=(245, 240, 225, 255), outline=INK)
+        lab = "UNA BIRRA AL PUB · SCHEMA"
     else:
         return None
     if lab: d.text(P(.5, .965), lab, font=f(.05 if len(lab) < 26 else (.04 if len(lab) < 34 else .033)), fill=PAP, anchor="mm")
