@@ -213,6 +213,29 @@ def spic90(name, size):
         d.rectangle([P(.24, .1), P(.76, .9)], fill=(120, 40, 40, 255), outline=INK, width=lw)
         d.text(P(.5, .4), "ARTHUR", font=f(.08), fill=GD, anchor="mm"); d.text(P(.5, .5), "&", font=f(.08), fill=GD, anchor="mm"); d.text(P(.5, .6), "GEORGE", font=f(.08), fill=GD, anchor="mm")
         lab = "IL ROMANZO DEL 2005 · SCHEMA"
+    elif name == "hotel90":
+        d.rectangle([P(.14, .16), P(.86, .9)], fill=(170, 150, 120, 255), outline=INK, width=lw)
+        d.rectangle([P(.1, .1), P(.9, .18)], fill=(90, 60, 50, 255), outline=INK)
+        d.text(P(.5, .14), "HOTEL", font=f(.06), fill=GD, anchor="mm")
+        for r in range(3):
+            for c in range(4): d.rectangle([P(.2 + c * .16, .24 + r * .18), P(.3 + c * .16, .36 + r * .18)], fill=(230, 210, 140, 255) if (r + c) % 3 == 0 else (60, 70, 90, 255), outline=INK)
+        d.rectangle([P(.42, .76), P(.58, .9)], fill=(70, 50, 36, 255))
+        lab = "LA HALL DI UN ALBERGO · SCHEMA"
+    elif name == "pardon90":
+        d.rectangle([P(.2, .08), P(.8, .92)], fill=PAP, outline=INK, width=lw)
+        d.text(P(.5, .2), "FREE PARDON", font=f(.08), fill=INK, anchor="mm"); d.text(P(.5, .32), "1907", font=f(.09), fill=RD, anchor="mm")
+        for q in range(4): d.line([P(.28, .44 + .08 * q), P(.72, .44 + .08 * q)], fill=(120, 110, 90, 255), width=lw)
+        d.ellipse([P(.42, .76), P(.58, .9)], fill=RD)
+        lab = "LA GRAZIA · RICOSTRUZIONE"
+    elif name == "commission90":
+        d.rectangle([P(.06, .62), P(.94, .74)], fill=(110, 72, 40, 255), outline=INK, width=lw)
+        for q in range(3):
+            x = .26 + q * .24
+            d.ellipse([P(x - .07, .22), P(x + .07, .36)], fill=(160, 150, 140, 255), outline=INK, width=lw)
+            d.rectangle([P(x - .09, .36), P(x + .09, .62)], fill=(40, 40, 50, 255), outline=INK)
+        for q in range(3): d.rectangle([P(.2 + q * .24, .56), P(.32 + q * .24, .62)], fill=PAP, outline=INK)
+        d.text(P(.5, .86), "SOLO CARTE, NIENTE TESTIMONI", font=f(.05), fill=GD, anchor="mm")
+        lab = "LA COMMISSIONE · TRE MEMBRI · SCHEMA"
     elif name == "train90":
         d.rectangle([P(.04, .34), P(.96, .7)], fill=(110, 40, 36, 255), outline=INK, width=lw)
         for x in (.1, .3, .5, .7): d.rectangle([P(x, .4), P(x + .14, .54)], fill=(220, 230, 230, 255), outline=INK)
