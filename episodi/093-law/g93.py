@@ -86,7 +86,7 @@ def spic93(name, size):
         for gy in (.25, .4, .55, .7): d.line([P(.1, gy), P(.9, gy)], fill=(60, 64, 72, 255), width=lw)
         if name == "chart93":
             pts = [(.12, .76), (.3, .73), (.45, .66), (.58, .5), (.7, .3), (.86, .14)]
-            d.text(P(.14, .68), "500", font=f(.06), fill=PAP, anchor="lm"); d.text(P(.86, .22), "10.000", font=f(.07), fill=GD, anchor="rm")
+            d.text(P(.14, .68), "500", font=f(.06), fill=PAP, anchor="lm"); d.text(P(.62, .14), "10.000", font=f(.07), fill=GD, anchor="rm")
             lab = "1719 · SCHEMA"
         else:
             pts = [(.12, .76), (.28, .6), (.42, .16), (.55, .3), (.68, .55), (.8, .68), (.88, .74)]
