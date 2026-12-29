@@ -251,7 +251,25 @@ def spic94(name, size):
         for j in range(12):
             a_ = j * math.pi / 6; d.line([P(.5 + .28 * math.sin(a_), .44 - .28 * math.cos(a_)), P(.5 + .31 * math.sin(a_), .44 - .31 * math.cos(a_))], fill=INK, width=lw)
         d.line([P(.5, .44), P(.5, .24)], fill=INK, width=lw * 2); d.line([P(.5, .44), P(.64, .5)], fill=RD, width=lw * 2)
-        lab = "16 SETTEMBRE 1890 · SCHEMA"
+        lab = "IL TEMPO · SCHEMA"
+    elif name == "book94":
+        d.rectangle([P(.3, .14), P(.7, .84)], fill=(90, 50, 40, 255), outline=INK, width=lw * 2)
+        d.rectangle([P(.34, .14), P(.7, .84)], outline=(140, 96, 60, 255), width=lw)
+        d.rectangle([P(.38, .3), P(.64, .44)], fill=PAP, outline=INK, width=lw)
+        for j in range(3): d.line([P(.41, .34 + j * .03), P(.61, .34 + j * .03)], fill=GRY, width=lw)
+        lab = "LIBRO · SCHEMA"
+    elif name == "ship94":
+        d.polygon([P(.1, .6), P(.9, .6), P(.8, .76), P(.2, .76)], fill=(40, 40, 46, 255), outline=INK)
+        d.rectangle([P(.3, .46), P(.7, .6)], fill=PAP, outline=INK, width=lw)
+        for x in (.38, .52): d.rectangle([P(x, .3), P(x + .07, .46)], fill=RD, outline=INK, width=lw)
+        for j in range(4): d.ellipse([P(.34 + j * .09, .5), P(.38 + j * .09, .54)], fill=INK)
+        d.rectangle([P(0, .76), P(1, .82)], fill=WATER)
+        lab = "VERSO NEW YORK · SCHEMA"
+    elif name == "purse94":
+        d.ellipse([P(.22, .3), P(.78, .82)], fill=BRN, outline=INK, width=lw * 2)
+        d.rectangle([P(.36, .22), P(.64, .34)], fill=BRASS, outline=INK, width=lw)
+        d.text(P(.5, .58), "0", font=f(.2), fill=PAP, anchor="mm")
+        lab = "DIFFICOLTÀ ECONOMICHE · SCHEMA"
     else:
         return None
     if lab: d.text(P(.5, .965), lab, font=f(.05 if len(lab) < 26 else (.04 if len(lab) < 34 else .032)), fill=PAP, anchor="mm")
