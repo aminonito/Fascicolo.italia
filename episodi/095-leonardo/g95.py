@@ -173,8 +173,55 @@ def spic95(name, size):
         lab = "NATIONAL GALLERY · EDIMBURGO · SCHEMA"
     elif name == "pound95":
         d.text(P(.5, .44), "£", font=f(.6), fill=GD, anchor="mm")
-        d.rectangle([P(.2, .74), P(.8, .86)], fill=INK); d.text(P(.5, .8), "IL COMPENSO?", font=f(.07), fill=PAP, anchor="mm")
+        d.rectangle([P(.2, .74), P(.8, .86)], fill=INK); d.text(P(.5, .8), "MILIONI", font=f(.08), fill=PAP, anchor="mm")
         lab = "SOLDI · SCHEMA"
+    elif name == "ticket95":
+        d.rectangle([P(.14, .28), P(.86, .72)], fill=PAP, outline=INK, width=lw)
+        d.line([P(.66, .28), P(.66, .72)], fill=GRY, width=lw)
+        d.text(P(.4, .42), "VISITA", font=f(.1), fill=INK, anchor="mm"); d.text(P(.4, .58), "CASTELLO", font=f(.08), fill=RD, anchor="mm")
+        d.text(P(.76, .5), "£", font=f(.16), fill=INK, anchor="mm")
+        lab = "IL BIGLIETTO · SCHEMA"
+    elif name == "hour95":
+        d.polygon([P(.3, .12), P(.7, .12), P(.5, .5)], fill=PAP, outline=INK); d.polygon([P(.5, .5), P(.3, .88), P(.7, .88)], fill=PAP, outline=INK)
+        d.polygon([P(.4, .3), P(.6, .3), P(.5, .5)], fill=GD); d.polygon([P(.5, .7), P(.38, .88), P(.62, .88)], fill=GD)
+        d.rectangle([P(.26, .08), P(.74, .12)], fill=WOOD); d.rectangle([P(.26, .88), P(.74, .92)], fill=WOOD)
+        lab = "L'ATTESA"
+    elif name == "tv95":
+        d.rectangle([P(.14, .2), P(.86, .74)], fill=(80, 60, 44, 255), outline=INK, width=lw)
+        d.rectangle([P(.2, .26), P(.7, .68)], fill=(150, 170, 160, 255), outline=INK)
+        d.text(P(.45, .47), "APPELLO", font=f(.07), fill=RD, anchor="mm")
+        for y in (.36, .52): d.ellipse([P(.74, y), P(.8, y + .06)], fill=GD)
+        lab = "APPELLO IN TV · SCHEMA"
+    elif name == "jury95":
+        for r in range(2):
+            for c in range(6):
+                x = .14 + c * .144; y = .3 + r * .26
+                d.ellipse([P(x - .04, y), P(x + .04, y + .08)], fill=SKIN, outline=INK)
+                d.rectangle([P(x - .055, y + .08), P(x + .055, y + .2)], fill=(80 + 20 * c, 80, 100, 255), outline=INK)
+        d.rectangle([P(.06, .78), P(.94, .84)], fill=WOOD, outline=INK)
+        lab = "LA GIURIA · SAGOME"
+    elif name == "insur95":
+        d.polygon([P(.5, .1), P(.82, .22), P(.78, .62), P(.5, .86), P(.22, .62), P(.18, .22)], fill=(60, 90, 140, 255), outline=INK)
+        d.text(P(.5, .46), "£", font=f(.32), fill=GD, anchor="mm")
+        lab = "LE ASSICURAZIONI · SCHEMA"
+    elif name == "ir95":
+        d.rectangle([P(.16, .1), P(.84, .86)], fill=(30, 40, 60, 255), outline=INK, width=lw)
+        _madonna(d, P, max(1, lw // 2), .24, .18, .76, .78, gilt=False)
+        im2 = Image.new("RGBA", im.size, (40, 60, 120, 120)); im.alpha_composite(im2.crop((0, 0, int(S * .68), int(S * .76))), (int(S * .16), int(S * .1)))
+        for j in range(6): d.line([P(.24, .2 + j * .1), P(.76, .26 + j * .1)], fill=(220, 220, 255, 255), width=max(1, lw // 2))
+        lab = "INFRAROSSI · SCHEMA"
+    elif name == "podcast95":
+        d.ellipse([P(.32, .1), P(.68, .5)], fill=GRY, outline=INK, width=lw)
+        for j in range(4): d.line([P(.36, .2 + j * .07), P(.64, .2 + j * .07)], fill=INK, width=lw)
+        d.arc([P(.24, .2), P(.76, .64)], 0, 180, fill=INK, width=lw * 2); d.line([P(.5, .64), P(.5, .8)], fill=INK, width=lw * 2)
+        d.rectangle([P(.36, .8), P(.64, .86)], fill=INK)
+        lab = "IL PODCAST · 2023 · SCHEMA"
+    elif name == "sting95":
+        d.rectangle([P(.12, .42), P(.62, .8)], fill=(60, 44, 34, 255), outline=INK, width=lw)
+        d.rectangle([P(.3, .34), P(.44, .42)], outline=INK, width=lw * 2)
+        d.rectangle([P(.5, .2), P(.9, .44)], fill=PAP, outline=INK, width=lw)
+        d.text(P(.7, .28), "AGENTE", font=f(.06), fill=INK, anchor="mm"); d.text(P(.7, .37), "SOTTO COPERTURA", font=f(.035), fill=RD, anchor="mm")
+        lab = "LA FINTA TRATTATIVA · SCHEMA"
     else:
         return None
     if lab: d.text(P(.5, .965), lab, font=f(.05 if len(lab) < 26 else (.04 if len(lab) < 34 else .032)), fill=PAP, anchor="mm")
