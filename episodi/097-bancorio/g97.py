@@ -130,6 +130,21 @@ def spic97(name, size):
                 d.rectangle([P(x0, y0), P(x0 + .1, y0 + .1)], fill=((40, 40, 44, 255) if open_ else (190, 190, 196, 255)), outline=INK, width=lw)
                 if not open_: d.ellipse([P(x0 + .04, y0 + .04), P(x0 + .06, y0 + .06)], fill=INK)
         lab = "CASSETTE APERTE · SCHEMA"
+    elif name == "tv97":
+        d.rectangle([P(.14, .24), P(.86, .8)], fill=(110, 80, 56, 255), outline=INK, width=lw)
+        d.rectangle([P(.2, .3), P(.66, .74)], fill=(80, 110, 130, 255), outline=INK, width=lw)
+        for y in (.4, .56):
+            d.ellipse([P(.72, y), P(.8, y + .08)], fill=GD, outline=INK)
+        d.line([P(.4, .24), P(.3, .1)], fill=INK, width=lw * 2); d.line([P(.5, .24), P(.62, .1)], fill=INK, width=lw * 2)
+        d.ellipse([P(.38, .4), P(.48, .5)], fill=SKIN); d.rectangle([P(.36, .5), P(.5, .74)], fill=DARK)
+        lab = "LE TELEVISIONI · SCHEMA"
+    elif name == "strip97":
+        d.rectangle([P(.12, .3), P(.88, .7)], fill=DARK, outline=INK, width=lw)
+        for j in range(6):
+            d.rectangle([P(.15 + j * .125, .33), P(.22 + j * .125, .37)], fill=PAP); d.rectangle([P(.15 + j * .125, .63), P(.22 + j * .125, .67)], fill=PAP)
+        for j in range(3):
+            d.rectangle([P(.17 + j * .24, .41), P(.35 + j * .24, .59)], fill=(80, 100, 130, 255), outline=INK)
+        lab = "CINEMA E VIDEO · SCHEMA"
     elif name == "film97":
         d.rectangle([P(.12, .22), P(.88, .78)], fill=DARK, outline=INK, width=lw)
         for j in range(6):
