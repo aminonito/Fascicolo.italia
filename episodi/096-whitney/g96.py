@@ -311,6 +311,34 @@ def spic96(name, size):
         for j, (a_, b_) in enumerate(rows):
             y = .46 + j * .13; d.text(P(.18, y), a_, font=f(.05), fill=INK, anchor="lm"); d.text(P(.82, y), b_, font=f(.05), fill=RD, anchor="rm")
         lab = "IL FONDO · RICOSTRUZIONE"
+    elif name == "share96":
+        d.rectangle([P(.12, .16), P(.88, .8)], fill=PAP, outline=INK, width=lw)
+        d.rectangle([P(.16, .2), P(.84, .76)], outline=GD, width=lw * 2)
+        d.text(P(.5, .32), "CERTIFICATO", font=f(.06), fill=INK, anchor="mm")
+        d.text(P(.5, .46), "AZIONE", font=f(.11), fill=RD, anchor="mm")
+        d.text(P(.5, .6), "N. 0000", font=f(.05), fill=INK, anchor="mm")
+        d.ellipse([P(.68, .62), P(.8, .74)], fill=GD, outline=INK)
+        lab = "UN'AZIONE · RICOSTRUZIONE"
+    elif name == "school96":
+        d.rectangle([P(.02, .82), P(.98, .9)], fill=GRASS)
+        d.rectangle([P(.14, .42), P(.86, .82)], fill=(170, 80, 60, 255), outline=INK, width=lw)
+        d.polygon([P(.1, .44), P(.5, .24), P(.9, .44)], fill=(90, 60, 50, 255), outline=INK)
+        d.rectangle([P(.46, .1), P(.54, .3)], fill=WHT, outline=INK)
+        for x in (.2, .32, .62, .74): d.rectangle([P(x, .52), P(x + .07, .64)], fill=WHT, outline=INK)
+        d.rectangle([P(.44, .62), P(.56, .82)], fill=BRN, outline=INK)
+        lab = "LA SCUOLA DI GROTON · SCHEMA"
+    elif name == "time96":
+        d.rectangle([P(.2, .08), P(.8, .9)], fill=(190, 40, 36, 255), outline=INK, width=lw)
+        d.rectangle([P(.26, .2), P(.74, .78)], fill=PAP, outline=INK)
+        _man(d, P, lw, .5, .26, .5, coat=(40, 44, 60, 255))
+        d.text(P(.5, .14), "SETTIMANALE", font=f(.05), fill=WHT, anchor="mm"); d.text(P(.5, .84), "ANNI '30", font=f(.05), fill=WHT, anchor="mm")
+        lab = "LA COPERTINA · RICOSTRUZIONE"
+    elif name in ("bank96", "bank96_closed"):
+        d.rectangle([P(.04, .86), P(.96, .92)], fill=(90, 90, 96, 255))
+        _facade(d, P, lw, .14, .16, .86, .86, cols=5, title="BANCA", f=f(.06))
+        if name == "bank96_closed":
+            d.rectangle([P(.2, .46), P(.8, .6)], fill=RD, outline=INK, width=lw); d.text(P(.5, .53), "CHIUSA", font=f(.08), fill=WHT, anchor="mm")
+        lab = "UNA BANCA · SCHEMA"
     else:
         return None
     if lab: d.text(P(.5, .965), lab, font=f(.05 if len(lab) < 26 else (.04 if len(lab) < 34 else .032)), fill=PAP, anchor="mm")
