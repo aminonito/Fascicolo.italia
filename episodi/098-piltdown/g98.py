@@ -74,6 +74,11 @@ def spic98(name, size):
             d.line([P(.36 + j * .05, .24), P(.42 + j * .05, .3)], fill=RD, width=lw)
         d.polygon([P(.62, .1), P(.92, .2), P(.9, .26), P(.6, .16)], fill=GRY, outline=INK)
         lab = "DENTE LIMATO · SCHEMA"
+    elif name == "molar98":
+        d.rounded_rectangle([P(.3, .24), P(.7, .56)], radius=int(S * .05), fill=BONEL, outline=INK, width=lw)
+        d.polygon([P(.32, .56), P(.44, .56), P(.4, .86)], fill=BONE, outline=INK)
+        d.polygon([P(.56, .56), P(.68, .56), P(.62, .86)], fill=BONE, outline=INK)
+        lab = "IL MOLARE · 1915 · SCHEMA"
     elif name == "bat98":
         d.polygon([P(.14, .44), P(.82, .3), P(.9, .4), P(.84, .56), P(.16, .64)], fill=BONE, outline=INK)
         for j in range(5):
@@ -173,7 +178,7 @@ def spic98(name, size):
         lab = "L'ALBERO DELL'EVOLUZIONE"
     elif name == "taung98":
         _skull(d, P, .5, .58, .26, lw, frag=False, col=BONEL)
-        d.text(P(.5, .82), "AFRICA · 1924", font=f(.07), fill=PAP, anchor="mm")
+        d.text(P(.5, .82), "AFRICA · ANNI '20", font=f(.07), fill=PAP, anchor="mm")
         lab = "IL CRANIO DI TAUNG · SCHEMA"
     elif name == "heidel98":
         _jaw(d, P, .2, .35, .9, lw, col=(150, 130, 100, 255), teeth=3)
