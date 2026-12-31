@@ -20,7 +20,7 @@ MT = "mappa: Natural Earth · schema non in scala"
 FT = "Fonti: swissinfo · AP/NBC · Irish Times · NYT · The Guardian · CBC · The Art Newspaper"
 V = {
  0: [("cameriere", "Un *cameriere*", "i:tray99|"), ("239", "*239*\nopere d'arte", "big:239|OPERE D'ARTE"), ("vendeva:", "*Non* le\nvendeva", "stamp:NON IN VENDITA"), ("camera", "In *camera*\nsua", "room:4")],
- 1: [("Alsazia,", "*Alsazia*\nanni '90", "wmap2:Mulhouse,Basilea,Strasburgo"), ("Stéphane", "Stéphane\n*Breitwieser*", "fig:man|STÉPHANE"), ("piccoli", "Piccoli\n*musei*", "i:smallmus99|"), ("orario", "In *orario*\ndi visita", "mus:2"), ("compagna", "La *compagna*\ncontrolla", "mus:3")],
+ 1: [("Alsazia,", "*Alsazia*\nanni '90", "wmap2:Mulhouse,Basilea,Strasburgo"), ("Stéphane", "Stéphane\n*Breitwieser*", "fig:man|STÉPHANE"), ("piccoli", "Piccoli\n*musei*", "i:smallmus99|"), ("orario", "In *orario*\ndi visita", "mus:2"), ("compagna", "La *compagna*\n(secondo le cronache)", "mus:3")],
  2: [("sette", "*7 anni*", "big:1995-2001|CIRCA 7 ANNI"), ("170", "*≈ 170*\nfurti", "wmap:Mulhouse,Anversa,Blois,Montpellier,Baden-Baden,Lucerna,Amsterdam,Vienna"), ("Cranach,", "*Cranach*\nBrueghel\nWatteau", "i:cranach99|"), ("appeso", "Casa\ndella *madre*", "room:5")],
  3: [("Novembre", "*Novembre*\n2001", "cal:NOVEMBRE|2001"), ("Lucerna.", "*Lucerna*", "wmap2:Lucerna,Basilea,Mulhouse"), ("corno", "Un *corno*\nantico", "i:horn99|"), ("riconoscono", "Lo\n*riconoscono*", "i:eye99|"), ("arrestato.", "*Arrestato*", "i:handcuffs|")],
  4: [("madre", "La *madre*", "i:house99|"), ("distrutti,", "Quadri\n*distrutti*", "room:6"), ("canale.", "Nel *canale*", "i:canal99|"), ("sessanta", "*≈ 60*\ndipinti perduti", "big:≈ 60|DIPINTI PERDUTI")],
