@@ -11,7 +11,7 @@ import g100, fx, fi
 
 WPL.update({"Orvieto": (12.11, 42.72), "Siracusa": (15.29, 37.08), "Roma": (12.50, 41.90), "Napoli": (14.27, 40.85), "Londra": (-0.13, 51.51),
             "Parigi": (2.35, 48.86), "Los Angeles": (-118.24, 34.05), "Culver City": (-118.40, 34.02), "Paesi Bassi": (5.30, 52.10), "Rotterdam": (4.48, 51.92), "Ginevra": (6.14, 46.20),
-            "New York": (-74.0, 40.71), "Madrid": (-3.70, 40.42), "Città del Messico": (-99.13, 19.43), "Beverly Hills": (-118.40, 34.07)})
+            "New York": (-74.0, 40.71), "Madrid": (-3.70, 40.42), "Città del Messico": (-99.13, 19.43), "Beverly Hills": (-118.40, 34.07), "Las Vegas": (-115.14, 36.17)})
 
 _c101 = {}
 INK = (24, 22, 20, 255); RD = (200, 50, 40, 255); GD = (226, 182, 60, 255); PAP = (236, 226, 200, 255); GRY = (120, 120, 126, 255)
@@ -111,11 +111,12 @@ def spic101(name, size):
             for q in range(4): d.line([P(x + .04, y + .14 + q * .06), P(x + .4, y + .14 + q * .06)], fill=GRY, width=lw)
         d.text(P(.62, .78), "NON PAGATA", font=f(.07), fill=RD, anchor="mm")
         d.text(P(.5, .92), "CONTI APERTI · SCHEMA", font=f(.05), fill=PAP, anchor="mm")
-    elif name == "contract101":
+    elif name in ("contract101", "deal101"):
         d.rectangle([P(.2, .08), P(.8, .86)], fill=PAP, outline=INK, width=lw)
-        d.text(P(.5, .16), "CONTRATTO DI VENDITA", font=f(.05), fill=INK, anchor="mm")
+        d.text(P(.5, .16), ("CONTRATTO DI VENDITA" if name == "deal101" else "CONTRATTO"), font=f(.05), fill=INK, anchor="mm")
         for q in range(7): d.line([P(.26, .26 + q * .06), P(.74, .26 + q * .06)], fill=GRY, width=lw)
-        d.text(P(.5, .7), "$ 1,2 MILIARDI", font=f(.075), fill=RD, anchor="mm")
+        if name == "deal101": d.text(P(.5, .7), "$ 1,2 MILIARDI", font=f(.075), fill=RD, anchor="mm")
+        else: d.text(P(.5, .7), "FIRMA", font=f(.06), fill=GRY, anchor="mm")
         d.line([P(.3, .8), P(.7, .8)], fill=INK, width=lw)
         d.text(P(.5, .94), "RICOSTRUZIONE GRAFICA", font=f(.05), fill=PAP, anchor="mm")
     elif name == "clap101":
@@ -162,7 +163,7 @@ def spic101(name, size):
         d.rectangle([P(.24, .3), P(.76, .8)], fill=(70, 50, 40, 255), outline=INK, width=lw)
         d.rectangle([P(.4, .2), P(.6, .3)], outline=INK, width=lw * 2)
         d.line([P(.24, .5), P(.76, .5)], fill=GD, width=lw * 2)
-        d.text(P(.5, .9), "LA CAUSA DEI CREDITORI", font=f(.06), fill=PAP, anchor="mm")
+        d.text(P(.5, .9), "UNA CAUSA IN TRIBUNALE", font=f(.06), fill=PAP, anchor="mm")
     elif name == "warrant101":
         d.rectangle([P(.18, .1), P(.82, .84)], fill=PAP, outline=INK, width=lw)
         d.text(P(.5, .2), "MANDATO D'ARRESTO", font=f(.055), fill=INK, anchor="mm")
@@ -170,17 +171,20 @@ def spic101(name, size):
         for q in range(6): d.line([P(.24, .38 + q * .06), P(.76, .38 + q * .06)], fill=GRY, width=lw)
         st = stamp_img("2 MAGGIO 1995", size=int(S * .06), rot=-8); im.alpha_composite(st, (int(S * .5 - st.width / 2), int(S * .74 - st.height / 2)))
         d.text(P(.5, .93), "RICOSTRUZIONE GRAFICA", font=f(.05), fill=PAP, anchor="mm")
-    elif name == "tv101":
+    elif name in ("tv101", "doc101"):
         d.rounded_rectangle([P(.12, .16), P(.88, .7)], radius=int(S * .03), fill=(50, 50, 56, 255), outline=INK, width=lw)
         d.rectangle([P(.18, .22), P(.82, .64)], fill=(70, 110, 140, 255))
-        d.text(P(.5, .43), "DOCUMENTARIO", font=f(.07), fill=WHT, anchor="mm")
+        d.text(P(.5, .43), ("DOCUMENTARIO" if name == "doc101" else "TV E VIDEO"), font=f(.07), fill=WHT, anchor="mm")
         d.line([P(.4, .7), P(.34, .82)], fill=INK, width=lw * 2); d.line([P(.6, .7), P(.66, .82)], fill=INK, width=lw * 2)
         d.text(P(.5, .92), "TV · SCHEMA", font=f(.055), fill=PAP, anchor="mm")
-    elif name == "magazine101":
+    elif name in ("magazine101", "fortune101"):
         d.rectangle([P(.22, .08), P(.78, .86)], fill=(180, 40, 40, 255), outline=INK, width=lw)
         d.text(P(.5, .18), "RIVISTA", font=f(.08), fill=WHT, anchor="mm")
-        d.text(P(.5, .5), "«IL\nPREDATORE»", font=f(.08), fill=WHT, anchor="mm", align="center")
-        d.text(P(.5, .8), "1996", font=f(.06), fill=GD, anchor="mm")
+        if name == "fortune101":
+            d.text(P(.5, .5), "«IL\nPREDATORE»", font=f(.08), fill=WHT, anchor="mm", align="center")
+            d.text(P(.5, .8), "1996", font=f(.06), fill=GD, anchor="mm")
+        else:
+            for q in range(5): d.line([P(.3, .4 + q * .07), P(.7, .4 + q * .07)], fill=(240, 200, 200, 255), width=lw)
         d.text(P(.5, .94), "COPERTINA RICOSTRUITA", font=f(.05), fill=PAP, anchor="mm")
     elif name == "globe101":
         d.ellipse([P(.14, .1), P(.86, .82)], fill=(50, 90, 140, 255), outline=INK, width=lw * 2)
